@@ -1,5 +1,6 @@
 ---
 const screenshots = [
+	{ src: "/screenshots/screenshot-7.png", alt: "Map with filled regions — turnout per German state, federal election 2025" },
 	{ src: "/screenshots/screenshot-1.png", alt: "Scatter plot with facets — penguins dataset" },
 	{ src: "/screenshots/screenshot-2.png", alt: "Faceted bar chart — penguins dataset" },
 	{ src: "/screenshots/screenshot-3.png", alt: "Heatmap — teen mental health dataset" },
@@ -40,7 +41,10 @@ const screenshots = [
 			Connect to ClickHouse, SQLite, Kaggle, or CSV/JSON/Parquet files and explore your data interactively.
 			</p>
 			<div class="hero-ctas">
-				<a class="cta-primary" href="https://app.datafeta.io">Demo App →<br /><span class="cta-note">(restricted features)</span></a>
+				<div class="cta-with-note">
+					<a class="cta-primary" href="https://app.datafeta.io">Demo App →</a>
+					<span class="cta-note">Restricted features</span>
+				</div>
 				<a class="cta-secondary" href="https://github.com/henrywiechert/data-slicer">GitHub</a>
 			</div>
 		</section>
@@ -87,6 +91,7 @@ const screenshots = [
 				<button class="expand-btn" id="expand-btn" title="View full size" aria-label="View full size">⤢</button>
 			</div>
 			<p class="stack-hint">Click image to cycle · ⤢ to enlarge</p>
+			<p class="stack-hint">Map data: © Die Bundeswahlleiterin, Wiesbaden 2025 (<a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>)</p>
 		</section>
 
 		<!-- Lightbox -->
@@ -124,14 +129,14 @@ const screenshots = [
 					<p>Create charts, distributions, overlays, and small multiples from the same drag-and-drop exploration flow.</p>
 				</div>
 				<div class="feature-card">
-					<div class="feature-icon">⚡</div>
-					<h3>Fast re-queries</h3>
-					<p>Query results are cached locally using DuckDB WASM in your browser, so interactive exploration stays snappy.</p>
+					<div class="feature-icon">🗺️</div>
+					<h3>Put it on a map</h3>
+					<p>Plot coordinates as points or bins, or color countries and states by any measure. Pan, zoom, facet, or load your own GeoJSON shapes.</p>
 				</div>
 				<div class="feature-card">
 					<div class="feature-icon">🚀</div>
 					<h3>Billion-row scale</h3>
-					<p>Adaptive sampling, smart binning, and layered caching let you explore datasets with billions of rows seamlessly.</p>
+					<p>ClickHouse or DuckDB does the heavy lifting. Adaptive sampling and smart binning let you explore datasets with billions of rows seamlessly.</p>
 				</div>
 				<div class="feature-card">
 					<div class="feature-icon">🔓</div>
@@ -147,7 +152,7 @@ const screenshots = [
 			<ul class="feature-list">
 				<li>Bar, line, scatter, area, pie charts</li>
 				<li>Heatmap, CDF / distribution, Gantt, tick-strip / box-plot</li>
-				<li>Geo / map charts <span class="soon">coming soon</span></li>
+				<li>Maps: points, binned points, filled regions, own GeoJSON shapes</li>
 				<li>Pivot table <span class="soon">coming soon</span></li>
 				<li>Faceted views &amp; small multiples</li>
 				<li>Color, size and shape encodings</li>
@@ -155,7 +160,7 @@ const screenshots = [
 				<li>Linear regression &amp; density overlays</li>
 				<li>Multi-tab sessions with isolated state</li>
 				<li>Connect to ClickHouse, SQLite, CSV, JSON, Parquet, Kaggle <span class="soon">more to come</span></li>
-				<li>DuckDB WASM result cache in the browser</li>
+				<li>DuckDB engine for files, no database needed</li>
 				<li>Self-hostable, AGPL licensed</li>
 			</ul>
 		</section>
@@ -179,7 +184,7 @@ const screenshots = [
 				<div class="step">
 					<div class="step-num">3</div>
 					<h3>Iterate</h3>
-					<p>Results cache locally so subsequent queries are near-instant.</p>
+					<p>Change a field, filter or aggregation and the chart updates. Save the workspace and pick it up later.</p>
 				</div>
 			</div>
 		</section>
@@ -346,7 +351,8 @@ const screenshots = [
 		max-width: 540px;
 		margin-bottom: 2rem;
 	}
-	.hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+	.hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+	.cta-with-note { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
 
 	/* CTAs */
 	.cta-primary, .cta-secondary {
@@ -358,9 +364,9 @@ const screenshots = [
 		font-size: 1rem;
 		transition: background 0.15s, color 0.15s;
 	}
-	.cta-primary { background: #4f8ef7; color: #fff; }
+	.cta-primary { background: #4f8ef7; color: #fff; border: 1px solid transparent; }
 	.cta-primary:hover { background: #3a7de8; }
-	.cta-note { font-size: 0.78rem; font-weight: 500; line-height: 1.2; opacity: 0.9; }
+	.cta-note { font-size: 0.78rem; line-height: 1.2; color: #9ca3af; }
 	.cta-secondary { background: transparent; color: #e8eaf0; border: 1px solid #374151; }
 	.cta-secondary:hover { background: #1c2030; }
 
@@ -428,6 +434,7 @@ const screenshots = [
 		font-size: 0.85rem;
 		margin-top: 1rem;
 	}
+	.stack-hint a { color: inherit; }
 	.stack-section {
 		padding: 3rem 2rem 5rem;
 		display: flex;
