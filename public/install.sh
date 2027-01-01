@@ -11,7 +11,7 @@
 #   DATAFETA_PORT   host port                (default: 8100)
 #   DATAFETA_BIND   host address to bind     (default: 127.0.0.1; use 0.0.0.0 to expose on the network)
 #   DATAFETA_HOME   data directory           (default: $HOME/.datafeta)
-#   DATAFETA_IMAGE  image to run             (default: ghcr.io/henrywiechert/data-slicer:latest)
+#   DATAFETA_IMAGE  image to run             (default: ghcr.io/henrywiechert/datafeta:latest)
 #   DATAFETA_NAME   container name           (default: datafeta)
 
 set -eu
@@ -19,7 +19,7 @@ set -eu
 PORT="${DATAFETA_PORT:-8100}"
 BIND="${DATAFETA_BIND:-127.0.0.1}"
 HOME_DIR="${DATAFETA_HOME:-$HOME/.datafeta}"
-IMAGE="${DATAFETA_IMAGE:-ghcr.io/henrywiechert/data-slicer:latest}"
+IMAGE="${DATAFETA_IMAGE:-ghcr.io/henrywiechert/datafeta:latest}"
 NAME="${DATAFETA_NAME:-datafeta}"
 
 info() { printf '==> %s\n' "$*"; }
