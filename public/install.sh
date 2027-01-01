@@ -1,10 +1,10 @@
 #!/bin/sh
-# Data Slicer server installer.
+# DataFeta server installer.
 #
 #   curl -fsSL https://datafeta.io/install.sh | sh
 #   curl -fsSL https://datafeta.io/install.sh | sh -s -- --uninstall
 #
-# Pulls the Data Slicer Docker image and runs it as a background container.
+# Pulls the DataFeta Docker image and runs it as a background container.
 # Re-running the script upgrades to the latest image and keeps your data.
 #
 # Environment overrides:
@@ -84,7 +84,7 @@ install() {
     docker rm -f "$NAME" >/dev/null
   fi
 
-  info "Starting Data Slicer on ${BIND}:${PORT}"
+  info "Starting DataFeta on ${BIND}:${PORT}"
   docker run -d \
     --name "$NAME" \
     --restart unless-stopped \
@@ -96,9 +96,9 @@ install() {
     "$IMAGE" >/dev/null || die "Could not start the container (is port $PORT already in use? Try DATAFETA_PORT=...)"
 
   if wait_healthy; then
-    info "Data Slicer is running: http://localhost:${PORT}"
+    info "DataFeta is running: http://localhost:${PORT}"
   else
-    err "Data Slicer did not become healthy in time. Check: docker logs $NAME"
+    err "DataFeta did not become healthy in time. Check: docker logs $NAME"
     exit 1
   fi
 
